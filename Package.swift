@@ -9,7 +9,8 @@ let package = Package(
     targets: [
         .executableTarget(
             name: "clipboard",
-            path: "Sources/clipboard"
+            path: "Sources/clipboard",
+            exclude: ["Resources"]
         )
     ]
 )

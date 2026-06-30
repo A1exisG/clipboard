@@ -1,41 +1,53 @@
+<div align="center">
+
+<img src="docs/logo.png" width="128" height="128" alt="Logo Clipboard" />
+
 # Clipboard
 
-Un gestionnaire de presse-papier simple, natif et moderne pour macOS. Application de barre de menu, légère, sans fenêtre encombrante.
+**Un gestionnaire de presse-papier simple, natif et moderne pour macOS.**
+
+[![macOS](https://img.shields.io/badge/macOS-13%2B-000000?logo=apple&logoColor=white)](https://www.apple.com/macos/)
+[![Swift](https://img.shields.io/badge/Swift-5.10-F05138?logo=swift&logoColor=white)](https://swift.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+</div>
+
+---
+
+## Aperçu
+
+Clipboard vit discrètement dans votre barre de menu. Un raccourci, et tout ce que vous avez copié récemment est là — recherchable, épinglable, et reconnu intelligemment selon son type.
 
 ## Fonctionnalités
 
-- Historique automatique du presse-papier (texte et images)
-- Recherche instantanée
-- Favoris épinglés
-- Copie en un clic avec confirmation visuelle
-- Raccourci clavier global, personnalisable (par défaut `Cmd+Shift+V`)
-- Navigation complète au clavier (flèches, Entrée, Échap)
-- Détection automatique du type de contenu (liens, emails, couleurs, images)
-- Lancement automatique au démarrage (activable/désactivable)
-- Historique en mémoire uniquement, jamais sauvegardé sur disque
-- Design natif macOS, suit le mode clair/sombre du système
-- Icône discrète dans la barre de menu
-
-## Prérequis
-
-- macOS 13 ou supérieur
-- Xcode Command Line Tools (`xcode-select --install`)
+| | |
+|---|---|
+| 📋 **Historique automatique** | Texte et images, capturés en temps réel |
+| 🔍 **Recherche instantanée** | Retrouvez n'importe quel élément en tapant |
+| 📌 **Favoris épinglés** | Gardez vos éléments importants à portée de main |
+| ⌨️ **100% clavier** | Raccourci global personnalisable, navigation aux flèches |
+| 🎯 **Détection automatique** | Liens, emails, couleurs, images reconnus avec icône dédiée |
+| 🚀 **Lancement au démarrage** | Activable en un clic, sans permission macOS particulière |
+| 🔒 **Respect de la vie privée** | Historique en mémoire uniquement, jamais écrit sur disque |
+| 🎨 **Design natif macOS** | Vibrancy, SF Symbols, clair/sombre automatique |
 
 ## Installation
+
+### Télécharger (recommandé)
+
+Téléchargez la dernière version depuis l'onglet [Releases](../../releases), ouvrez le `.dmg`, et glissez **Clipboard.app** dans votre dossier `Applications`.
+
+> L'application n'étant pas signée avec un certificat Apple Developer payant, macOS Gatekeeper affichera un avertissement au premier lancement. Faites **clic droit → Ouvrir** plutôt qu'un double-clic.
 
 ### Compiler depuis les sources
 
 ```bash
 git clone https://github.com/<votre-utilisateur>/clipboard.git
 cd clipboard
-./scripts/build_app.sh
+./scripts/build_dmg.sh
 ```
 
-Le script compile le projet en mode release, construit un bundle `.app` signé en ad-hoc, et génère une archive prête à partager.
-
-L'application se trouve ensuite dans `build/Clipboard.app`. Glissez-la dans votre dossier `Applications`.
-
-> Comme l'application n'est pas signée avec un certificat Apple Developer, macOS Gatekeeper affichera un avertissement au premier lancement. Faites **clic droit → Ouvrir** plutôt qu'un double-clic.
+Le script compile le projet en mode release, génère l'icône, construit un bundle `.app` signé en ad-hoc, et produit un `.dmg` prêt à distribuer dans `build/`.
 
 ### Lancer en développement
 
@@ -46,33 +58,39 @@ swift build
 
 ## Utilisation
 
-- Cliquez sur l'icône presse-papier dans la barre de menu (ou utilisez le raccourci clavier) pour ouvrir l'historique
-- Cliquez sur un élément pour le recopier dans le presse-papier
-- Survolez un élément pour l'épingler ou le supprimer
-- Clic droit sur l'icône pour quitter l'application
-- Accédez aux préférences via l'icône ⚙️ dans le popup pour changer le raccourci clavier ou activer le lancement au démarrage
+- **Clic gauche** sur l'icône dans la barre de menu (ou raccourci clavier) → ouvre l'historique
+- **Clic** sur un élément → le recopie dans le presse-papier
+- **Survol** d'un élément → épingler ou supprimer
+- **Flèches ↑↓ + Entrée** → naviguer et copier au clavier, **Échap** pour fermer
+- **Clic droit** sur l'icône → quitter l'application
+- **⚙️** dans le popup → changer le raccourci clavier, activer le lancement au démarrage
 
 ## Structure du projet
 
 ```
 Sources/clipboard/
-├── main.swift              # Point d'entrée, verrou d'instance unique
-├── AppDelegate.swift        # Barre de menu, popover, raccourcis
+├── main.swift                   # Point d'entrée, verrou d'instance unique
+├── AppDelegate.swift            # Barre de menu, popover, raccourcis
 ├── Models/
-│   └── ClipItem.swift       # Modèle d'élément du presse-papier + détection de type
+│   └── ClipItem.swift           # Modèle d'élément + détection de type
 ├── Services/
-│   ├── ClipboardStore.swift     # État de l'historique (recherche, sélection, toasts)
+│   ├── ClipboardStore.swift     # État de l'historique, sélection, toasts
 │   ├── ClipboardMonitor.swift   # Surveillance du presse-papier système
 │   ├── HotkeyManager.swift      # Raccourci clavier global (Carbon)
 │   ├── ShortcutStore.swift      # Persistance du raccourci personnalisé
-│   └── LoginItemManager.swift   # Lancement automatique au démarrage (LaunchAgent)
+│   └── LoginItemManager.swift   # Lancement automatique (LaunchAgent)
 └── Views/
     ├── MenuBarView.swift        # Interface principale du popup
     ├── ClipRowView.swift        # Ligne d'élément d'historique
     ├── SettingsView.swift       # Panneau de préférences
     └── ShortcutRecorderView.swift # Capture d'une combinaison de touches
+
+scripts/
+├── build_app.sh                 # Build → bundle .app signé + .zip
+├── build_dmg.sh                 # Build → .dmg prêt à distribuer
+└── generate_icon.swift          # Génère l'icône de l'app
 ```
 
 ## Licence
 
-MIT
+Distribué sous licence [MIT](LICENSE).
